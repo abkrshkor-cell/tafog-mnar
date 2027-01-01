@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1457b8">
+<title>تفوق | منصة منار التعليمية</title>
+<style>
+:root{--blue:#1457b8;--blue2:#eaf2ff;--ink:#17304f;--muted:#65758b;--bg:#f5f8fd;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#10499e,#2675df);color:white;padding:24px 18px 30px;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:25px;font-weight:800}.sub{font-size:13px;opacity:.9;margin-top:6px}
+.tag{background:#ffffff24;border:1px solid #ffffff55;border-radius:30px;padding:8px 12px;font-size:12px}
+main{max-width:760px;margin:auto;padding:18px}.welcome{margin:4px 0 16px;font-size:19px;font-weight:bold}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.section-title{font-size:17px;font-weight:bold;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:white;border:1px solid #e5ecf6;border-radius:17px;padding:16px;box-shadow:0 5px 16px #17304f0a}
+.grade{cursor:pointer;text-align:right;min-height:112px;color:var(--ink)}
+.grade strong{display:block;font-size:18px;margin:10px 0 5px}.ico{font-size:25px}
+.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.subject{padding:14px;border-radius:13px;background:var(--blue2);border:1px solid #d6e5ff;color:#164d9b;font-weight:bold;cursor:pointer;text-align:right}
+button{font:inherit}.primary{border:0;background:var(--blue);color:white;padding:12px 16px;border-radius:12px;font-weight:bold;cursor:pointer}
+.secondary{border:1px solid #cbdcf5;background:white;color:var(--blue);padding:10px 14px;border-radius:12px;cursor:pointer}
+.panel{display:none}.panel.active{display:block}.back{margin:14px 0}
+footer{text-align:center;color:#7a8aa0;font-size:12px;padding:26px 10px}
+.notice{background:#fff8e7;border:1px solid #f1dfaa;padding:12px;border-radius:12px;color:#72551a;font-size:12px;line-height:1.7;margin-top:14px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><div class="brand">📘 تفوق</div><div class="sub">منصتك للتعلّم والنجاح</div></div><div class="tag">مجاني بالكامل</div></div>
+</header>
+<main>
+ <section id="home" class="panel active">
+  <div class="welcome">أهلاً بك في تفوق 🌟</div>
+  <div class="muted">اختاري صفك للبدء في المذاكرة وحل التدريبات.</div>
+  <div class="section-title">اختيار الصف الدراسي</div>
+  <div class="grid">
+   <button class="card grade" onclick="openGrade('الثاني الثانوي')"><span class="ico">🎓</span><strong>الثاني الثانوي</strong><span class="muted">مواد وتدريبات المنهج السوداني</span></button>
+   <button class="card grade" onclick="openGrade('الثالث الثانوي')"><span class="ico">🏆</span><strong>الثالث الثانوي</strong><span class="muted">مراجعة واستعداد للامتحانات</span></button>
+  </div>
+  <div class="section-title">ماذا ستجدين في تفوق؟</div>
+  <div class="grid">
+   <div class="card"><span class="ico">📚</span><strong>المواد الدراسية</strong><div class="muted">تنظيم المواد حسب الصف.</div></div>
+   <div class="card"><span class="ico">✍️</span><strong>التدريبات</strong><div class="muted">أسئلة للمراجعة والتدريب.</div></div>
+  </div>
+  <div class="notice">هذه نسخة أولية تجريبية. سنضيف محتوى المنهج السوداني وأسئلة كل مادة بعد مراجعة المصادر التعليمية.</div>
+ </section>
+ <section id="grade" class="panel">
+  <button class="secondary back" onclick="show('home')">← رجوع</button>
+  <div class="welcome" id="gradeTitle">مواد الصف</div>
+  <div class="muted">اختاري المادة لفتح صفحة المراجعة.</div>
+  <div class="section-title">المواد الدراسية</div>
+  <div class="subjects" id="subjectList"></div>
+  <div class="notice">المواد المعروضة هنا قائمة مبدئية قابلة للتعديل وفق المواد المعتمدة للصف والمنهج الجديد.</div>
+ </section>
+ <section id="subject" class="panel">
+  <button class="secondary back" onclick="show('grade')">← رجوع للمواد</button>
+  <div class="welcome" id="subjectTitle">المادة</div>
+  <div class="card"><span class="ico">📖</span><strong>ملخصات الدروس</strong><div class="muted">سيتم إضافة ملخصات الدروس المعتمدة هنا.</div></div>
+  <div class="card" style="margin-top:10px"><span class="ico">📝</span><strong>اختبر معلوماتك</strong><div class="muted">قريباً: أسئلة قصيرة مع تصحيح فوري وشرح للإجابة.</div></div>
+  <div class="notice">لم تتم إضافة أسئلة أو إجابات غير موثّقة. سنبني بنك الأسئلة على المنهج الصحيح.</div>
+ </section>
+</main>
+<footer>تفوق © 2027 · فكرة وإشراف منار</footer>
+<script>
+const subjects=['اللغة العربية','اللغة الإنجليزية','الرياضيات','التربية الإسلامية','الفيزياء','الكيمياء','الأحياء','التاريخ','الجغرافيا'];
+function show(id){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function openGrade(g){document.getElementById('gradeTitle').textContent='مواد '+g;document.getElementById('subjectList').innerHTML='';subjects.forEach(s=>{let b=document.createElement('button');b.className='subject';b.textContent='📘 '+s;b.onclick=()=>{document.getElementById('subjectTitle').textContent=s+' · '+g;show('subject')};document.getElementById('subjectList').appendChild(b)});show('grade')}
+</script>
+</body></html>
